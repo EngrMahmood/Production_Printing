@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Production Schedule | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>Production Schedule</h1>
+    <p>This page shows the production schedule and planned delivery timelines.</p>
+    <div style="margin-top: 1rem; padding: 1rem; background: #eef2ff; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2);">
+        <p>Use the schedule navigation above to switch between daily, weekly, monthly, and Gantt views.</p>
+    </div>
+    <div style="margin-top: 1.5rem; display: grid; gap: 1rem;">
+        <div class="card">
+            <h2>Today</h2>
+            <p>Review today's order assignments, resource availability, and timing.</p>
+        </div>
+        <div class="card">
+            <h2>Upcoming</h2>
+            <p>Monitor the next set of work items and identify late tasks.</p>
+        </div>
+        <div class="card">
+            <h2>Capacity</h2>
+            <p>Check load balancing and machine availability for upcoming production runs.</p>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Order Planning | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>PO Intake</h1>
+    <p>Upload PO documents and track intake before moving into planning.</p>
+
+    {% if upload_success and uploaded_item %}
+        <div class="upload-notice">
+            PDF uploaded successfully: <strong>{{ uploaded_item.original_name }}</strong>
+        </div>
+    {% endif %}
+
+    <div class="upload-panel">
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+            {% csrf_token %}
+            <label for="id_po_pdf">Upload PO PDF</label>
+            {{ upload_form.po_pdf }}
+            {% if upload_form.po_pdf.errors %}
+                <div class="field-error">{{ upload_form.po_pdf.errors|striptags }}</div>
+            {% endif %}
+            <button class="button" type="submit">Upload PDF</button>
+        </form>
+        {% if uploads %}
+            <div class="upload-history">
+                <h2>Recent uploads</h2>
+                <ul>
+                    {% for upload in uploads %}
+                        <li>{{ upload.original_name }} &middot; {{ upload.uploaded_at|date:'M d, Y H:i' }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+        <table style="width:100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: #eef2ff;">
+                <th style="padding: 0.75rem; text-align: left;">Order #</th>
+                <th style="padding: 0.75rem; text-align: left;">Customer</th>
+                <th style="padding: 0.75rem; text-align: left;">Quantity</th>
+                <th style="padding: 0.75rem; text-align: left;">Due</th>
+                <th style="padding: 0.75rem; text-align: left;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+                <tr style="border-top: 1px solid #e5e7eb;">
+                    <td style="padding: 0.75rem;">{{ order.order_number }}</td>
+                    <td style="padding: 0.75rem;">{{ order.customer_name }}</td>
+                    <td style="padding: 0.75rem;">{{ order.quantity }}</td>
+                    <td style="padding: 0.75rem;">{{ order.due_date|default:'n/a' }}</td>
+                    <td style="padding: 0.75rem;">{{ order.get_status_display }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" style="padding: 0.75rem;">No orders have been created yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    </div>
+{% endblock %}

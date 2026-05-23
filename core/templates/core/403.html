@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Access Denied | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <div style="max-width: 640px; margin: 0 auto; text-align: center;">
+        <h1>Access Denied</h1>
+        <p>Sorry, you do not have permission to access this page.</p>
+        {% if user.is_authenticated %}
+            <p>Your current role is <strong>{{ role|default:'unassigned' }}</strong>.</p>
+            <p>Please contact your administrator if you believe this is a mistake.</p>
+        {% else %}
+            <p>Please <a href="{% url 'core:login' %}">login</a> with an authorized account.</p>
+        {% endif %}
+        <p><a class="button" href="{% url 'core:dashboard' %}">Return to Dashboard</a></p>
+    </div>
+{% endblock %}

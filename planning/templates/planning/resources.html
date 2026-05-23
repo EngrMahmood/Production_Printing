@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Resource Planning | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>Resource Planning</h1>
+    <p>Manage shop floor resources, staffing, and material readiness for planned jobs.</p>
+    <div style="margin-top: 1rem; padding: 1rem; background: #f7f7f7; border-radius: 12px; border: 1px solid rgba(196, 196, 196, 0.5);">
+        <p>Use the resource navigation above to view machine, staff, material, and capacity details.</p>
+    </div>
+    <div style="margin-top: 1.5rem; display: grid; gap: 1rem;">
+        <div class="card">
+            <h2>Machine Load</h2>
+            <p>See current machine allocations and available hours.</p>
+        </div>
+        <div class="card">
+            <h2>Staff Assignments</h2>
+            <p>Track team assignments, shifts, and planned work hours.</p>
+        </div>
+        <div class="card">
+            <h2>Material Status</h2>
+            <p>Review material availability for upcoming production jobs.</p>
+        </div>
+    </div>
+{% endblock %}

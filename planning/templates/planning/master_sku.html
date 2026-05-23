@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Master SKU | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>Master SKU</h1>
+    <p>This placeholder page is for master SKU management within the PO intake workflow.</p>
+    <div style="margin-top: 1.5rem; display: grid; gap: 1rem;">
+        <div class="card">
+            <h2>SKU Catalog</h2>
+            <p>Manage SKU definitions, pricing, and category details for planning.</p>
+        </div>
+        <div class="card">
+            <h2>Mapping</h2>
+            <p>Link incoming PO product codes to existing master SKUs.</p>
+        </div>
+    </div>
+{% endblock %}

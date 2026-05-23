@@ -1,0 +1,15 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Create Order | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <div style="max-width: 620px; margin: 0 auto;">
+        <h1>Create Order</h1>
+        <p>Add a new order for the planning team to schedule.</p>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="button" type="submit">Save Order</button>
+        </form>
+    </div>
+{% endblock %}

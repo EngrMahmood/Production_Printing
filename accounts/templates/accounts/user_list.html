@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Users | Production Printing{% endblock %}
+
+{% block content %}
+    <h1>User Management</h1>
+    <p>Staff users can manage this list and create users based on their work roles.</p>
+    <table style="width:100%; border-collapse: collapse; margin-top: 1rem;">
+        <thead>
+            <tr style="background: #eef2ff;">
+                <th style="padding: 0.75rem; text-align: left;">Username</th>
+                <th style="padding: 0.75rem; text-align: left;">Email</th>
+                <th style="padding: 0.75rem; text-align: left;">Role</th>
+                <th style="padding: 0.75rem; text-align: left;">Staff</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for user in users %}
+                <tr style="border-top: 1px solid #e5e7eb;">
+                    <td style="padding: 0.75rem;">{{ user.username }}</td>
+                    <td style="padding: 0.75rem;">{{ user.email }}</td>
+                    <td style="padding: 0.75rem;">
+                        {% if user.profile.role %}
+                            {{ user.profile.role.name }}
+                        {% else %}
+                            None
+                        {% endif %}
+                    </td>
+                    <td style="padding: 0.75rem;">{{ user.is_staff|yesno:'Yes,No' }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" style="padding: 0.75rem;">No users found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p style="margin-top: 1rem;"><a class="button" href="/accounts/create/">Create New User</a></p>
+{% endblock %}

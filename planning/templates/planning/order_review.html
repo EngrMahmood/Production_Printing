@@ -1,0 +1,55 @@
+{% extends 'core/base.html' %}
+
+{% block title %}PO Review | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>PO Review</h1>
+    <p>Review the extracted PO content before moving to intake.</p>
+
+    <div class="upload-panel">
+        <h2>PO Summary</h2>
+        <dl>
+            <dt>PO Number</dt>
+            <dd>{{ po_doc.extracted_payload.po_number|default:'N/A' }}</dd>
+            <dt>Supplier</dt>
+            <dd>{{ po_doc.extracted_payload.supplier_name|default:'N/A' }}</dd>
+            <dt>Buyer</dt>
+            <dd>{{ po_doc.extracted_payload.buyer_name|default:'N/A' }}</dd>
+            <dt>Delivery Location</dt>
+            <dd>{{ po_doc.extracted_payload.delivery_location|default:'N/A' }}</dd>
+        </dl>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+        <h2>Extracted Items</h2>
+        <table style="width:100%; border-collapse: collapse;">
+            <thead>
+                <tr style="background: #eef2ff; text-align: left;">
+                    <th style="padding: 0.75rem;">SKU</th>
+                    <th style="padding: 0.75rem;">Job Name</th>
+                    <th style="padding: 0.75rem;">Description</th>
+                    <th style="padding: 0.75rem;">Qty</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in po_doc.extracted_payload.items %}
+                    <tr style="border-top: 1px solid #e5e7eb;">
+                        <td style="padding: 0.75rem;">{{ item.sku }}</td>
+                        <td style="padding: 0.75rem;">{{ item.job_name|default:'-' }}</td>
+                        <td style="padding: 0.75rem;">{{ item.description|default:'-' }}</td>
+                        <td style="padding: 0.75rem;">{{ item.qty|default:'-' }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4" style="padding: 0.75rem;">No extracted items found.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a class="button" href="/planning/orders/">Back to PO Intake</a>
+        <a class="button" href="{{ po_doc.po_file.url }}" target="_blank">Download PDF</a>
+    </div>
+{% endblock %}

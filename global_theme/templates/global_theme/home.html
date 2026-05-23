@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Global Theme | Production Printing{% endblock %}
+
+{% block content %}
+    <h1>Global Theme Manager</h1>
+    <p>This app stores and applies shared ERP theme settings for the entire system.</p>
+    <p>Changes made here flow to every ERP page automatically.</p>
+    <dl>
+        <dt>Primary color</dt>
+        <dd>{{ theme.primary_color }}</dd>
+        <dt>Secondary color</dt>
+        <dd>{{ theme.secondary_color }}</dd>
+        <dt>Background color</dt>
+        <dd>{{ theme.background_color }}</dd>
+        <dt>Text color</dt>
+        <dd>{{ theme.text_color }}</dd>
+        <dt>Button radius</dt>
+        <dd>{{ theme.button_radius }}px</dd>
+        <dt>Font family</dt>
+        <dd>{{ theme.font_family }}</dd>
+    </dl>
+    <p><a class="button" href="/global-theme/edit/">Edit Theme Settings</a></p>
+{% endblock %}

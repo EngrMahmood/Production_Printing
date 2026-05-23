@@ -1,0 +1,144 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Manual PO | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>Manual PO</h1>
+    <p>Create a purchase order manually when an upload is not available.</p>
+
+    <form method="post" action="" style="max-width: 1100px;">
+        {% csrf_token %}
+        <div class="panel">
+            <div class="panel__header">
+                <h2>PO Header</h2>
+            </div>
+            <div class="panel__body" style="display:grid; gap:1rem; grid-template-columns:repeat(3,minmax(0,1fr));">
+                <label>
+                    PO Number
+                    <input type="text" name="po_number" placeholder="PO Number" />
+                </label>
+                <label>
+                    PR Number
+                    <input type="text" name="pr_number" placeholder="PR Number" />
+                </label>
+                <label>
+                    PO Date
+                    <input type="date" name="po_date" />
+                </label>
+                <label>
+                    Approval Date
+                    <input type="date" name="approval_date" />
+                </label>
+                <label>
+                    Department
+                    <input type="text" name="department" placeholder="Department" />
+                </label>
+                <label>
+                    Delivery Location
+                    <input type="text" name="delivery_location" placeholder="Delivery Location" />
+                </label>
+                <label>
+                    Supplier Name
+                    <input type="text" name="supplier_name" placeholder="Supplier Name" />
+                </label>
+                <label>
+                    Buyer Name
+                    <input type="text" name="buyer_name" placeholder="Buyer Name" />
+                </label>
+            </div>
+        </div>
+
+        <div class="panel" style="margin-top:1.5rem;">
+            <div class="panel__header" style="display:flex; justify-content:space-between; align-items:center; gap:1rem;">
+                <div>
+                    <h2>PO Lines</h2>
+                    <p>Enter one line per row. Add or remove lines as needed.</p>
+                </div>
+                <div style="display:flex; gap:0.75rem;">
+                    <button id="add-line" type="button" class="button button--secondary">Add Line</button>
+                    <button id="remove-line" type="button" class="button button--secondary">Remove Line</button>
+                </div>
+            </div>
+            <div class="panel__body" style="overflow-x:auto;">
+                <table class="table" style="width:100%; min-width:1000px; border-collapse:collapse;">
+                    <thead>
+                        <tr>
+                            <th>SKU</th>
+                            <th>Job Name</th>
+                            <th>Qty</th>
+                            <th>Unit</th>
+                            <th>Delivery Date</th>
+                            <th>Unit Cost</th>
+                        </tr>
+                    </thead>
+                    <tbody id="manual-po-lines">
+                        {% for i in line_indexes %}
+                            <tr data-line-index="{{ i }}">
+                                <td>
+                                    <input type="hidden" name="item_index" value="{{ i }}" />
+                                    <input type="text" name="manual_sku_{{ i }}" placeholder="SKU {{ i }}" />
+                                </td>
+                                <td><input type="text" name="manual_job_name_{{ i }}" placeholder="Job Name" /></td>
+                                <td><input type="number" name="manual_quantity_{{ i }}" min="0" /></td>
+                                <td><input type="text" name="manual_unit_{{ i }}" placeholder="Unit" /></td>
+                                <td><input type="date" name="manual_delivery_date_{{ i }}" /></td>
+                                <td><input type="text" name="manual_unit_cost_{{ i }}" placeholder="0.00" /></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="margin-top:1.5rem; display:flex; gap:1rem; align-items:center;">
+            <button type="submit" class="button">Save Manual PO</button>
+            <a href="/planning/orders/" class="button button--secondary">Cancel</a>
+        </div>
+    </form>
+
+    <script>
+        (function () {
+            var rowContainer = document.getElementById('manual-po-lines');
+            var addButton = document.getElementById('add-line');
+            var removeButton = document.getElementById('remove-line');
+            var nextIndex = {{ line_indexes|last|add:1 }};
+
+            function buildRow(index) {
+                var row = document.createElement('tr');
+                row.setAttribute('data-line-index', index);
+                row.innerHTML = '\n' +
+                    '<td>\n' +
+                    '  <input type="hidden" name="item_index" value="' + index + '" />\n' +
+                    '  <input type="text" name="manual_sku_' + index + '" placeholder="SKU ' + index + '" />\n' +
+                    '</td>\n' +
+                    '<td><input type="text" name="manual_job_name_' + index + '" placeholder="Job Name" /></td>\n' +
+                    '<td><input type="number" name="manual_quantity_' + index + '" min="0" /></td>\n' +
+                    '<td><input type="text" name="manual_unit_' + index + '" placeholder="Unit" /></td>\n' +
+                    '<td><input type="date" name="manual_delivery_date_' + index + '" /></td>\n' +
+                    '<td><input type="text" name="manual_unit_cost_' + index + '" placeholder="0.00" /></td>\n';
+                return row;
+            }
+
+            var nextIndex = {{ next_line_index }};
+
+            addButton.addEventListener('click', function () {
+                var row = buildRow(nextIndex);
+                rowContainer.appendChild(row);
+                nextIndex += 1;
+                removeButton.disabled = false;
+            });
+
+            removeButton.addEventListener('click', function () {
+                var rows = rowContainer.querySelectorAll('tr');
+                if (rows.length <= 1) {
+                    return;
+                }
+                rowContainer.removeChild(rows[rows.length - 1]);
+                nextIndex = Math.max(1, nextIndex - 1);
+                removeButton.disabled = rows.length <= 2;
+            });
+
+            removeButton.disabled = rowContainer.querySelectorAll('tr').length <= 1;
+        })();
+    </script>
+{% endblock %}

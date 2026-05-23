@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Planning | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>Planning Module</h1>
+    <p>Welcome to the Planning module. This section will manage ERP planning activities like job scheduling, resource planning, and production readiness.</p>
+
+    <ul class="card-list">
+        <li class="card">
+            <h2>Production Schedule</h2>
+            <p>Track planned work and delivery timelines.</p>
+            <a href="/planning/schedule/">Open schedule</a>
+        </li>
+        <li class="card">
+            <h2>Resource Planning</h2>
+            <p>Assign staff, machines, and materials to jobs.</p>
+            <a href="/planning/resources/">Manage resources</a>
+        </li>
+        <li class="card">
+            <h2>Order Planning</h2>
+            <p>Review customer orders and prepare production plans.</p>
+            <a href="/planning/orders/">View orders</a>
+        </li>
+    </ul>
+
+    <div style="margin-top: 1.5rem; padding: 1rem; background: #eff6ff; border-radius: 12px; border: 1px solid rgba(59, 130, 246, 0.2);">
+        <p><strong>Total orders:</strong> {{ order_count }}</p>
+        <p><strong>Open orders:</strong> {{ open_orders }}</p>
+        <p><a class="button" href="/planning/orders/create/">Create new order</a></p>
+    </div>
+{% endblock %}

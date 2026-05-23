@@ -1,0 +1,18 @@
+<div class="theme-header">
+    <div class="theme-header__brand">
+        <span class="theme-header__logo">{{ theme.site_name|default:'Production Printing ERP' }}</span>
+    </div>
+    <nav class="theme-header__nav">
+        {% for item in main_nav|default:default_main_nav %}
+            <a href="{{ item.url }}" class="{% if item.active %}active{% endif %}">{{ item.name }}</a>
+        {% endfor %}
+    </nav>
+    <div class="theme-header__user">
+        {% if user.is_authenticated %}
+            <span>{{ user.username }}</span>
+            <a href="/logout/">Logout</a>
+        {% else %}
+            <a href="/login/">Login</a>
+        {% endif %}
+    </div>
+</div>

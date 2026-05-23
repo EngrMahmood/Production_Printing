@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="utf-8">
+    <title>{% block title %}{{ theme.site_name|default:'Production Printing' }}{% endblock %}</title>
+    <style>
+        :root {
+            --erp-primary: {{ theme.primary_color|default:'#1d4ed8' }};
+            --erp-secondary: {{ theme.secondary_color|default:'#0f172a' }};
+            --erp-accent: {{ theme.accent_color|default:'#2563eb' }};
+            --erp-background: {{ theme.background_color|default:'#f5f7fb' }};
+            --erp-surface: {{ theme.surface_color|default:'#ffffff' }};
+            --erp-text: {{ theme.text_color|default:'#111827' }};
+            --erp-muted: {{ theme.muted_color|default:'#6b7280' }};
+            --erp-link: {{ theme.link_color|default:'#1d4ed8' }};
+            --erp-radius: {{ theme.button_radius|default:12 }}px;
+            --erp-font: {{ theme.font_family|default:"'Segoe UI', Tahoma, Geneva, Verdana, sans-serif" }};
+        }
+
+        body {
+            font-family: var(--erp-font);
+            margin: 0;
+            padding: 0;
+            background: var(--erp-background);
+            color: var(--erp-text);
+        }
+        header {
+            background: var(--erp-primary);
+            color: white;
+            padding: 1rem 2rem;
+        }
+        header a {
+            color: white;
+            text-decoration: none;
+            margin-right: 1rem;
+        }
+        main {
+            max-width: 960px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .card-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            list-style: none;
+            padding: 0;
+        }
+        .card {
+            background: var(--erp-surface);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            border-radius: var(--erp-radius);
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        .card a {
+            text-decoration: none;
+            color: var(--erp-link);
+            font-weight: 600;
+        }
+        .button {
+            display: inline-block;
+            background: var(--erp-accent);
+            color: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--erp-radius);
+            text-decoration: none;
+        }
+        footer {
+            text-align: center;
+            margin: 3rem 0 1rem;
+            color: var(--erp-muted);
+        }
+    </style>
+    <link rel="stylesheet" href="{% static 'global_theme/theme.css' %}">
+</head>
+<body>
+    {% include 'global_theme/header.html' %}
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message message-{{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    <div class="theme-secondary-header {% if secondary_nav %}active{% endif %}">
+        {% if secondary_nav %}
+            <nav class="secondary-nav">
+                {% for item in secondary_nav %}
+                    <a href="{{ item.url }}" class="{% if item.active %}active{% endif %}">{{ item.name }}</a>
+                {% endfor %}
+            </nav>
+        {% else %}
+            {% block secondary_header %}{% endblock %}
+        {% endif %}
+    </div>
+    <div class="theme-tertiary-header {% if tertiary_nav %}active{% endif %}">
+        {% if tertiary_nav %}
+            <nav class="tertiary-nav">
+                {% for item in tertiary_nav %}
+                    {% if item.dropdown %}
+                        <div class="dropdown">
+                            <button class="dropdown-button" type="button">{{ item.name }} ▼</button>
+                            <div class="dropdown-menu">
+                                {% for option in item.dropdown %}
+                                    <a href="{{ option.url }}">{{ option.name }}</a>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% else %}
+                        <a href="{{ item.url }}" class="{% if item.active %}active{% endif %}">{{ item.name }}</a>
+                    {% endif %}
+                {% endfor %}
+            </nav>
+        {% else %}
+            {% block tertiary_header %}{% endblock %}
+        {% endif %}
+    </div>
+    <main>
+        {% block page_tabs %}{% endblock %}
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        © {{ theme.site_name|default:'Production Printing ERP' }}
+    </footer>
+</body>
+</html>

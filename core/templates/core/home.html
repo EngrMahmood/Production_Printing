@@ -1,0 +1,9 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Welcome | Production Printing{% endblock %}
+
+{% block content %}
+    <h1>Welcome to Production Printing</h1>
+    <p>Use the central dashboard to navigate between the Planning, QC, Production, and Global Theme modules.</p>
+    <p><a class="button" href="{% url 'core:login' %}">Login to Continue</a></p>
+{% endblock %}

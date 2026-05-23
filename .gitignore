@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.pdb
+*.whl
+*.egg-info/
+.python-version
+.pytest_cache/
+
+# Environments
+.venv/
+.venv311/
+.venv312/
+venv/
+ENV/
+env/
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+/media/
+/staticfiles/
+
+# VS Code
+.vscode/
+
+# Coverage
+htmlcov/
+.coverage
+coverage.xml
+
+# IDEs
+.idea/
+*.sublime-project
+*.sublime-workspace

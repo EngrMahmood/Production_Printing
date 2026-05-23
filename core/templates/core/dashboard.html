@@ -1,0 +1,22 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Dashboard | Production Printing{% endblock %}
+
+{% block content %}
+    <h1>Core Dashboard</h1>
+    <p>Welcome, {{ user.username }}.</p>
+    <p>{{ message }}</p>
+    {% if apps %}
+        <ul class="card-list">
+            {% for app in apps %}
+                <li class="card">
+                    <h2>{{ app.name }}</h2>
+                    <p>Open the {{ app.name }} module for detailed workflow access.</p>
+                    <a href="{{ app.url }}">Go to {{ app.name }}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p style="margin-top: 1rem;">No accessible modules are available for your role.</p>
+    {% endif %}
+{% endblock %}

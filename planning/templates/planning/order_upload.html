@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+
+{% block title %}PO Upload | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>PO Upload</h1>
+    <p>Use this screen to upload purchase orders in bulk and map them into the ERP planning workflow.</p>
+
+    <div style="max-width: 720px; margin-top: 1.5rem; padding: 1.5rem; background: #ffffff; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 16px;">
+        <p><strong>Upload file:</strong></p>
+        <form>
+            <input type="file" accept=".csv,.xlsx" style="display: block; margin-bottom: 1rem;" />
+            <button class="button" type="submit">Upload PO File</button>
+        </form>
+    </div>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Job Card | {{ theme.site_name|default:'Production Printing' }}{% endblock %}
+
+{% block content %}
+    <h1>Job Card</h1>
+    <p>This placeholder page is for job card creation and assignment in the planning process.</p>
+    <div style="margin-top: 1.5rem; display: grid; gap: 1rem;">
+        <div class="card">
+            <h2>Job Details</h2>
+            <p>Capture production steps, routing, and job-specific requirements.</p>
+        </div>
+        <div class="card">
+            <h2>Assignment</h2>
+            <p>Allocate operators, machines, and timelines for each job card.</p>
+        </div>
+    </div>
+{% endblock %}
